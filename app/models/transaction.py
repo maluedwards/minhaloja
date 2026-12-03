@@ -38,6 +38,12 @@ class Transaction(Base):
         String(100),
         nullable=True
     )
+    method: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="pix",
+        server_default="pix"
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
         server_default=func.now(),
